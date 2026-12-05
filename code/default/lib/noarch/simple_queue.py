@@ -2,7 +2,7 @@ import time
 import threading
 import sys
 
-# This simple Queue fix the performance problem in the system build-in Queue.
+# This simple Queue fix the performance problem in the system built-in Queue.
 # Every get with time out will run in thread sleep check sleep check...
 # cost too many CPU and delay queue response.
 
