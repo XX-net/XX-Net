@@ -22,7 +22,7 @@ ipv6_pattern = re.compile(br"""
             [0-9a-f]{0,4}           #   Another group
             (?:(?<=::)|(?<!::):)    #   Colon unless preceeded by wildcard
             [0-9a-f]{0,4}           #   Last group
-            (?: (?<=::)             #   Colon iff preceeded by exacly one colon
+            (?: (?<=::)             #   Colon iff preceeded by exactly one colon
              |  (?<!:)              #
              |  (?<=:) (?<!::) :    #
              )                      # OR
