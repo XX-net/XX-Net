@@ -284,8 +284,11 @@ class Http_Handler(simple_http_server.HttpServerHandler):
             else:
                 relate_path = '/'.join(url_path_list[3:])
                 file_path = os.path.join(default_path, module, "web_ui", relate_path)
-                if not os.path.isfile(file_path):
-                    return self.send_not_found()
+                web_ui_dir = os.path.abspath(os.path.join(default_path, module, "web_ui"))
+                file_path = os.path.abspath(os.path.join(web_ui_dir, relate_path))
+                if os.path.commonpath([web_ui_dir, file_path]) != web_ui_dir or not os.path.isfile(file_path):
+                     return self.send_not_found()
+
 
                 # i18n code lines (Both the locale dir & the template dir are module-dependent)
                 locale_dir = os.path.abspath(os.path.join(default_path, module, 'lang'))
