@@ -27,9 +27,9 @@ ipv6_pattern = re.compile(br"""
              |  (?<=:) (?<!::) :    #
              )                      # OR
          |                          #   A v4 address with NO leading zeros
-            (?:25[0-4]|2[0-4]\d|1\d\d|[1-9]?\d)
+            (?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)
             (?: \.
-                (?:25[0-4]|2[0-4]\d|1\d\d|[1-9]?\d)
+                (?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)
             ){3}
         )
         \s*                         # Trailing whitespace
@@ -60,10 +60,10 @@ def check_ip_valid6(ip):
 
 def check_ip_valid(ip):
     ip = to_bytes(ip)
-    if b'.' in ip:
-        return check_ip_valid4(ip)
-    else:
+    if b':' in ip:
         return check_ip_valid6(ip)
+    else:
+        return check_ip_valid4(ip)
 
 
 def get_ip_port(ip_str, port=443):
@@ -237,8 +237,10 @@ for b, e in private_ipv4_range:
 
 
 def is_private_ip(ip):
-    ip = to_str(ip)
+    ip = to_str(ip).lower()
     try:
+        if ip.startswith("::ffff:") and "." in ip:
+            ip = ip[len("::ffff:"):]
         if "." in ip:
             ip_bin = ip_string_to_num(ip)
             for b, e in private_ipv4_range_bin:
