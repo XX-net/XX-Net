@@ -71,3 +71,22 @@ class TestIP(unittest.TestCase):
         ip, port = utils.get_ip_port("2400:8901::f03c:93ff:fe49:5c21")
         ip = utils.to_str(ip)
         self.assertEqual(ip, "2400:8901::f03c:93ff:fe49:5c21")
+
+    def test_check_ip_valid_ipv4_mapped(self):
+        self.assertTrue(utils.check_ip_valid("::ffff:1.2.3.4"))
+        self.assertTrue(utils.check_ip_valid("::ffff:255.255.255.255"))
+        self.assertTrue(utils.check_ip_valid("1:2:3:4:5:6:1.2.3.255"))
+
+    def test_check_ip_valid_basic(self):
+        self.assertTrue(utils.check_ip_valid("1.2.3.4"))
+        self.assertTrue(utils.check_ip_valid("2001:db8::1"))
+        self.assertFalse(utils.check_ip_valid("256.1.1.1"))
+        self.assertFalse(utils.check_ip_valid("::ffff:1.2.3.256"))
+
+    def test_private_ip_ipv6_case_and_mapped(self):
+        self.assertTrue(utils.is_private_ip("FC00::1"))
+        self.assertTrue(utils.is_private_ip("FD12:3456::1"))
+        self.assertTrue(utils.is_private_ip("::ffff:10.0.0.1"))
+        self.assertTrue(utils.is_private_ip("::FFFF:127.0.0.1"))
+        self.assertFalse(utils.is_private_ip("::ffff:8.8.8.8"))
+        self.assertFalse(utils.is_private_ip("2001:db8::1"))
